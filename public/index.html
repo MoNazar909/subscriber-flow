@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" href="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/publication/logo/b4e5b3e3-e20b-42b9-b8f4-44da1b8298a6/profilepic2.jpg.png" />
+<title>Informed Minds AI — Quick Questions</title>
+<style>
+  :root {
+    --purple: #1e3a5f;
+    --purple-light: #2f527a;
+    --purple-bg: #eef2f6;
+    --border: #e5e7eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --card-bg: #fafafa;
+    --alert-red: #f59e0b;
+    --alert-red-bg: #fffbeb;
+    --info-blue: #60a5fa;
+    --info-blue-bg: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: #ffffff;
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .progress-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 40px 20px 0;
+  }
+  .progress-track {
+    height: 4px;
+    width: 100%;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--purple);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 6px 0 0 2px;
+  }
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 44px 20px 24px;
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .fade-group-1 { animation: fadeSlideUp 0.5s ease both; }
+  .fade-group-2 { animation: fadeSlideUp 0.5s ease both; animation-delay: 0.5s; }
+  .fade-group-3 { animation: fadeSlideUp 0.5s ease both; animation-delay: 1.8s; }
+  .insight-continue-btn { opacity: 0; animation: fadeIn 0.5s ease both; animation-delay: 2.3s; }
+  .sponsor-fade-3 { animation: fadeSlideUp 0.5s ease both; animation-delay: 3.55s; }
+  .sponsor-continue-btn { opacity: 0; animation: fadeIn 0.5s ease both; animation-delay: 4.05s; }
+  .step { display: none; text-align: center; }
+  .step.active {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 165px);
+  }
+  /* Each child animates individually (rather than the container sliding as one
+     block) so the back button can fade in place without being carried along
+     by the slide-up motion applied to everything else. */
+  .step.active:not([data-step="1"]):not([data-step="4"]):not([data-step="7"]) > *:not(.back-btn) {
+    animation: fadeSlideUp 0.5s ease both;
+  }
+  .step.active:not([data-step="1"]) > .back-btn {
+    animation: fadeIn 0.5s ease both;
+  }
+  /* Going from page 1 to page 2, the back button waits until page 2's own
+     content has finished animating in, so attention stays on the question
+     first. From page 3 onward, the back button just comes in with everything
+     else (the rule above already covers that, with no extra delay). */
+  .step.active[data-step="2"] .back-btn {
+    animation: fadeIn 0.5s ease both;
+    animation-delay: 0.5s;
+  }
+  /* Pages 4, 7, 9, and 10 have no back button (interstitials, plus the final
+     closing screen), so their content is vertically centered rather than
+     anchored to the top. */
+  .step.active[data-step="4"],
+  .step.active[data-step="7"],
+  .step.active[data-step="9"],
+  .step.active[data-step="10"] {
+    justify-content: center;
+  }
+  .logo {
+    width: 88px;
+    height: 88px;
+    display: block;
+    margin: 0 auto 24px;
+    filter: brightness(1.35) saturate(1.1);
+  }
+  h1 {
+    font-size: 24px;
+    line-height: 1.35;
+    margin: 0 0 8px;
+  }
+  .welcome-title {
+    font-size: 28px;
+  }
+  .last-question-banner {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text);
+    text-align: center;
+    background: var(--info-blue-bg);
+    border: 1px solid var(--info-blue);
+    padding: 10px 10px;
+    margin: 0 16px 20px;
+  }
+  .insight-title {
+    font-size: 24px;
+  }
+  .subhead {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0 0 24px;
+  }
+  .welcome-sub {
+    font-size: 16px;
+  }
+  .section-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--purple);
+    margin: 32px 0 6px;
+  }
+  .alert-callout {
+    text-align: left;
+    background: var(--alert-red-bg);
+    border: 1px solid var(--alert-red);
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0 0 8px;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+  .info-callout {
+    text-align: left;
+    background: var(--info-blue-bg);
+    border: 1px solid var(--info-blue);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0 0 24px;
+  }
+  .select-all-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: 1px dashed var(--purple);
+    background: var(--purple-bg);
+    color: var(--purple);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .select-all-btn:hover { background: #e1e7ee; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .options.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .options.grid .option {
+    padding: 12px 10px;
+    gap: 8px;
+  }
+  .options.grid .option .label {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover { border-color: var(--purple-light); }
+  .option.selected { border-color: var(--purple); background: var(--purple-bg); }
+  .option .icon { font-size: 18px; flex-shrink: 0; }
+  .option .icon-logo { width: 20px; height: 20px; flex-shrink: 0; object-fit: contain; }
+  .option .label-block { display: flex; flex-direction: column; gap: 2px; }
+  .option .label { font-weight: 600; font-size: 16px; }
+  .option .desc { font-size: 14px; color: var(--muted); }
+  .options.grid + .btn-primary { margin-top: 24px; }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    font-size: 15px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+  }
+  input[type="text"]:focus { outline: none; border-color: var(--purple); }
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: var(--purple);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary:not(:disabled):hover { background: var(--purple-light); }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 28px;
+    align-self: center;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .back-btn:hover { color: var(--text); }
+  .chart-card {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    padding: 20px;
+    text-align: left;
+    margin: 24px 0 0;
+  }
+  .chart-label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin: 0 0 12px;
+  }
+  .chart-svg { width: 100%; height: auto; display: block; }
+  /* Line drawing, gradient fill, and marker reveals are all driven precisely
+     in JS (see playInsightChartAnimation) using the path's real geometry —
+     exact on-curve marker placement and exact percentage-of-completion timing
+     aren't reliably achievable with hand-guessed CSS keyframe values. */
+  .marker {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .marker-label { font-size: 14px; font-weight: 400; fill: var(--muted); }
+  #marker-label-3 { font-weight: 600; fill: var(--text); }
+  .chart-legend { display: flex; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--text); }
+  .legend-item:first-child { font-weight: 600; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch { width: 16px; height: 2px; display: inline-block; }
+  .legend-swatch.solid { background: var(--purple); }
+  .legend-swatch.dashed { background-image: repeating-linear-gradient(to right, #9ca3af 0 2px, transparent 2px 5px); }
+  .insight-paragraph { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 20px 0 0; padding: 0 40px; text-align: center; }
+  .sponsor-flow { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; }
+  .sponsor-flow .flow-node { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 84px; opacity: 0; }
+  .sponsor-flow .flow-icon { font-size: 26px; }
+  .sponsor-flow .flow-node-label { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; text-align: center; }
+  .sponsor-flow .flow-arrow { color: var(--muted); font-size: 18px; flex-shrink: 0; opacity: 0; }
+  .personalize-percent { font-size: 56px; font-weight: 800; color: var(--purple); margin: 0; line-height: 1; }
+  .personalize-subtitle { font-size: 15px; font-weight: 600; color: var(--text); margin: 12px 0 0; }
+  .personalize-bar-track { height: 6px; width: 100%; background: var(--border); margin-top: 20px; overflow: hidden; }
+  .personalize-bar-fill { height: 100%; width: 0%; background: var(--purple); }
+  .checklist { display: flex; flex-direction: column; gap: 12px; }
+  .checklist-item { display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--text); }
+  .check-mark { font-size: 16px; color: var(--muted); }
+  .check-mark.checked { color: var(--purple); font-weight: 700; }
+  .closing-subheading {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text);
+    margin: 4px 0 24px;
+  }
+  .done-badge {
+    width: 64px;
+    height: 64px;
+    background: var(--purple);
+    color: #fff;
+    font-size: 34px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .closing-icon { font-size: 40px; margin-bottom: 12px; }
+  .closing-body { text-align: left; margin-top: 20px; }
+  .closing-body p { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0 0 14px; }
+  @media (max-width: 400px) {
+    h1 { font-size: 21px; }
+    .wrap { padding: 28px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="progress-label" id="progress-label">1 of 6</div>
+</div>
+
+<div class="wrap">
+
+  <!-- Step 1: Intro + name -->
+  <section class="step active" data-step="1">
+    <div class="fade-group-1">
+      <img class="logo" src="https://res.cloudinary.com/mt2t9ke2/image/upload/v1785975642/newsletter_logo.jpg" alt="Informed Minds AI" />
+      <h1 class="welcome-title">You're officially subscribed to Informed Minds AI!</h1>
+      <div class="alert-callout">⚠️ Check your spam folder and promotions folder if you don't receive the welcome email, and follow the 3 quick steps inside it so all future emails go to your inbox.</div>
+      <hr class="divider" />
+      <p class="section-label">Now let's personalize your daily digest!</p>
+      <div class="info-callout">Take this 60-second quiz — your answers decide the content in your daily digest. matched to your skill level and interests.</div>
+    </div>
+    <div class="fade-group-2">
+      <h1 style="margin-top:28px;">What should we call you?</h1>
+      <input type="text" id="input-name" placeholder="Full name" autocomplete="name" />
+      <button class="btn-primary" id="continue-name" disabled>Continue</button>
+    </div>
+  </section>
+
+  <!-- Step 2: Skill level -->
+  <section class="step" data-step="2">
+    <h1 id="skill-question-heading">How would you rate your AI skills right now?</h1>
+    <div class="options" id="opts-skill"></div>
+    <button class="back-btn" data-back="1">← Back</button>
+  </section>
+
+  <!-- Step 3: Role -->
+  <section class="step" data-step="3">
+    <h1>What best describes your role?</h1>
+    <div class="options" id="opts-role"></div>
+    <button class="back-btn" data-back="2">← Back</button>
+  </section>
+
+  <!-- Step 4: Insight interstitial (chart) -->
+  <section class="step" data-step="4">
+    <div class="fade-group-1">
+      <h1 id="insight-headline" class="insight-title">Readers like you start seeing real productivity gains within their first 7 days!</h1>
+    </div>
+    <div class="fade-group-2">
+      <div class="chart-card">
+        <p class="chart-label">Your AI skill trajectory</p>
+        <svg viewBox="0 -18 400 188" class="chart-svg">
+          <defs>
+            <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#1e3a5f" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="dashedClip"><rect id="dashed-clip-rect" x="20" y="0" width="0" height="170"/></clipPath>
+          </defs>
+          <line x1="20" y1="30" x2="380" y2="30" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="20" y1="70" x2="380" y2="70" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="20" y1="110" x2="380" y2="110" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="20" y1="150" x2="380" y2="150" stroke="#e5e7eb" stroke-width="1"/>
+          <path id="area-fill" d="M20,150 C90,145 150,120 190,95 C250,60 320,30 380,15 L380,150 Z" fill="url(#areaGradient)" opacity="0"/>
+          <g clip-path="url(#dashedClip)">
+            <path id="dashed-line" d="M20,150 L380,115" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5,4" fill="none"/>
+          </g>
+          <circle id="dashed-dot" class="marker" cx="380" cy="115" r="4" fill="#9ca3af" opacity="0"/>
+          <path id="trend-line" d="M20,150 C90,145 150,120 190,95 C250,60 320,30 380,15" stroke="#1e3a5f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle id="marker-1" class="marker" r="5" fill="#1e3a5f" opacity="0"/>
+          <circle id="marker-2" class="marker" r="5" fill="#1e3a5f" opacity="0"/>
+          <circle id="marker-3" class="marker" r="6" fill="#1e3a5f" opacity="0"/>
+          <text id="marker-label-1" class="marker-label" text-anchor="middle" opacity="0">First wins</text>
+          <text id="marker-label-2" class="marker-label" text-anchor="middle" opacity="0">Building habits</text>
+          <text id="marker-label-3" class="marker-label" text-anchor="end" opacity="0">Real results</text>
+          <text x="20" y="167" font-size="13" fill="#6b7280">Day 1</text>
+          <text x="140" y="167" font-size="13" fill="#6b7280" text-anchor="middle">Day 3</text>
+          <text x="260" y="167" font-size="13" fill="#6b7280" text-anchor="middle">Day 5</text>
+          <text x="380" y="167" font-size="13" font-weight="600" fill="#111827" text-anchor="end">Day 7</text>
+        </svg>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch solid"></span>With Informed Minds AI</span>
+          <span class="legend-item"><span class="legend-swatch dashed"></span>On your own</span>
+        </div>
+      </div>
+    </div>
+    <div class="fade-group-3">
+      <p class="insight-paragraph">Based on our historical data, consistent daily readers see the fastest gains early on, and those results tend to compound rapidly from there.</p>
+    </div>
+    <button class="btn-primary insight-continue-btn" id="continue-insight" style="margin-top:20px;">Continue</button>
+  </section>
+
+  <!-- Step 5: Work area (multi) -->
+  <section class="step" data-step="5">
+    <h1>What area(s) of work should we focus your AI learning on?</h1>
+    <button class="select-all-btn" id="select-all-area">Select all</button>
+    <div class="options grid" id="opts-area"></div>
+    <button class="btn-primary" id="continue-area" disabled>Continue</button>
+    <button class="back-btn" data-back="4">← Back</button>
+  </section>
+
+  <!-- Step 6: Paid tools (multi) -->
+  <section class="step" data-step="6">
+    <h1>Which AI tool(s) are you already paying for?</h1>
+    <div class="options grid" id="opts-tools"></div>
+    <button class="btn-primary" id="continue-tools" disabled>Continue</button>
+    <button class="back-btn" data-back="5">← Back</button>
+  </section>
+
+  <!-- Step 7: Sponsor interstitial (why we're free) -->
+  <section class="step" data-step="7">
+    <div class="fade-group-1">
+      <h1 id="sponsor-headline" class="insight-title">Our daily digest takes our team <u>20+ hours</u> to make and you get it <u>100% free</u>!</h1>
+    </div>
+    <div class="fade-group-2">
+      <div class="chart-card">
+        <p class="chart-label">How we stay free</p>
+        <div class="sponsor-flow" id="sponsor-flow-row">
+          <div class="flow-node">
+            <span class="flow-icon">📬</span>
+            <span class="flow-node-label">You read</span>
+          </div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node">
+            <span class="flow-icon">👆</span>
+            <span class="flow-node-label">You click a sponsor</span>
+          </div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node">
+            <span class="flow-icon">🔓</span>
+            <span class="flow-node-label">Free, for everyone</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sponsor-fade-3">
+      <p class="insight-paragraph">We thoroughly vet every sponsor and only feature tools we'd genuinely use ourselves — never random ads. When something catches your eye, clicking through is what keeps Informed Minds AI free for you and every other subscriber. ❤️</p>
+    </div>
+    <button class="btn-primary sponsor-continue-btn" id="continue-sponsor" style="margin-top:20px;">Continue</button>
+  </section>
+
+  <!-- Step 8: Company size -->
+  <section class="step" data-step="8">
+    <p class="last-question-banner">Last question before your personalization is complete.</p>
+    <h1>What's your company size?</h1>
+    <div class="options" id="opts-company"></div>
+    <button class="back-btn" data-back="7">← Back</button>
+  </section>
+
+  <!-- Step 9: Personalizing interstitial (auto-advances after 5s) -->
+  <section class="step" data-step="9">
+    <p class="personalize-percent" id="personalize-percent">0%</p>
+    <p class="personalize-subtitle">Personalizing your daily digest...</p>
+    <div class="personalize-bar-track"><div class="personalize-bar-fill" id="personalize-bar"></div></div>
+    <div class="chart-card">
+      <p class="chart-label">Personalizing your digest</p>
+      <div class="checklist" id="personalize-checklist">
+        <div class="checklist-item"><span>Skill level</span><span class="check-mark">○</span></div>
+        <div class="checklist-item"><span>Role &amp; focus area</span><span class="check-mark">○</span></div>
+        <div class="checklist-item"><span>Tools you use</span><span class="check-mark">○</span></div>
+        <div class="checklist-item"><span>Daily digest format</span><span class="check-mark">○</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 10: Closing -->
+  <section class="step" data-step="10">
+    <div class="done-badge">✓</div>
+    <h1 class="welcome-title" id="closing-headline">Your personalization is complete!</h1>
+    <p class="closing-subheading">P.S. Your free guide is waiting for you in the welcome email</p>
+    <div class="alert-callout">⚠️ Check your spam folder and promotions folder if you don't receive the welcome email, and follow the 3 quick steps inside it so all future emails go to your inbox.</div>
+    <a class="btn-primary" href="https://www.informedmindsai.com" style="display:block; text-decoration:none; text-align:center; margin-top:20px;">Visit Informed Minds AI</a>
+  </section>
+
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const sid = params.get('sid');
+
+  const TOTAL_STEPS = 6; // question steps only; step 10 is the closing screen
+
+  const SKILL_OPTIONS = [
+    { value: "Beginner — I've heard of ChatGPT but haven't really used AI tools", label: "Beginner", desc: "I've heard of ChatGPT but haven't really used AI tools" },
+    { value: "Intermediate — I use AI tools occasionally but feel like I'm scratching the surface", label: "Intermediate", desc: "I use AI tools occasionally but feel like I'm scratching the surface" },
+    { value: "Advanced — I use AI daily and want to build workflows or automations with it", label: "Advanced", desc: "I use AI daily and want to build workflows or automations with it" },
+  ];
+
+  const AREA_OPTIONS = [
+    ["Coding","💻"],["Marketing","📣"],["Content creator","✍️"],["Educator","🎓"],
+    ["Business ops","📊"],["Sales","📈"],["Finance","💰"],["Design","🎨"],
+    ["Healthcare","🩺"],["Consulting","🤝"],["Government","🏛️"],["Data analysis","📉"],
+    ["Project management","🗂️"],["Legal","⚖️"],["Recruiting / HR","🧑‍💼"],["Student","🎒"],
+  ];
+
+  const ROLE_OPTIONS = [
+    ["Founder","🚀"],["C-Suite","🏢"],["Director/VP","🎯"],
+    ["Mid or entry level","💼"],["Student or intern","🎓"],["Other","•••"],
+  ];
+
+  const COMPANY_SIZE_OPTIONS = [
+    ["1–50 employees","🏠"],["50–1,000 employees","🏢"],["1,000+ employees","🏙️"],
+  ];
+
+  // Real favicons via Google's favicon service, keyed by each tool's actual domain.
+  const TOOLS_OPTIONS = [
+    ["ChatGPT","openai.com"],["Microsoft Copilot","copilot.microsoft.com"],["Gemini","gemini.google.com"],["Claude","claude.ai"],
+    ["Perplexity","perplexity.ai"],["Midjourney","midjourney.com"],["Zapier","zapier.com"],["n8n","n8n.io"],
+    ["NotebookLM","notebooklm.google.com"],["Cursor","cursor.com"],["KLING","klingai.com"],["HeyGen","heygen.com"],
+    ["Runway","runwayml.com"],["Notion AI","notion.so"],["ElevenLabs","elevenlabs.io"],["Canva AI","canva.com"],
+    ["Lovable","lovable.dev"],["None yet",null],
+  ];
+
+  function faviconUrl(domain) {
+    return `https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(domain)}`;
+  }
+
+  const selectedAreas = new Set();
+  const selectedTools = new Set();
+
+  function renderSingleSelect(container, options, fieldName, nextStep, withDesc) {
+    container.innerHTML = "";
+    options.forEach(opt => {
+      const div = document.createElement("div");
+      div.className = "option";
+      if (withDesc) {
+        div.innerHTML = `<div class="label-block"><span class="label">${opt.label}</span><span class="desc">${opt.desc}</span></div>`;
+        div.onclick = () => selectAndAdvance(div, container, fieldName, opt.value, nextStep);
+      } else {
+        const [label, icon] = opt;
+        div.innerHTML = `<span class="icon">${icon}</span><span class="label">${label}</span>`;
+        div.onclick = () => selectAndAdvance(div, container, fieldName, label, nextStep);
+      }
+      container.appendChild(div);
+    });
+  }
+
+  function renderMultiSelect(container, options, selectedSet, continueBtn, useLogos, onChange) {
+    container.innerHTML = "";
+    options.forEach(([label, iconOrDomain]) => {
+      const div = document.createElement("div");
+      div.className = "option";
+      const iconHtml = useLogos
+        ? (iconOrDomain
+            ? `<img class="icon-logo" src="${faviconUrl(iconOrDomain)}" alt="" />`
+            : `<span class="icon">🚫</span>`)
+        : `<span class="icon">${iconOrDomain}</span>`;
+      div.innerHTML = `${iconHtml}<span class="label">${label}</span>`;
+      div.onclick = () => {
+        if (selectedSet.has(label)) {
+          selectedSet.delete(label);
+          div.classList.remove("selected");
+        } else {
+          selectedSet.add(label);
+          div.classList.add("selected");
+        }
+        continueBtn.disabled = selectedSet.size === 0;
+        if (onChange) onChange();
+      };
+      container.appendChild(div);
+    });
+  }
+
+  function selectAndAdvance(el, container, fieldName, value, nextStep) {
+    [...container.children].forEach(c => c.classList.remove("selected"));
+    el.classList.add("selected");
+    saveAnswer(fieldName, value);
+    setTimeout(() => goToStep(nextStep), 200);
+  }
+
+  async function saveAnswer(fieldName, value) {
+    if (!sid) { console.warn("No sid in URL — cannot save answer", fieldName, value); return; }
+    try {
+      const res = await fetch("/save-answer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sid, fieldName, value }),
+      });
+      if (!res.ok) console.error("save-answer failed", await res.text());
+    } catch (e) {
+      console.error("save-answer network error", e);
+    }
+  }
+
+  // Maps a step number to its "X of 6" position for the progress bar. Steps
+  // 4, 7, and 9 (interstitials) and step 10 (closing) aren't real questions,
+  // so they're omitted here — the bar hides entirely on those, matching the
+  // reference (no progress bar was shown during that page in the recording).
+  const PROGRESS_MAP = { 1: 1, 2: 2, 3: 3, 5: 4, 6: 5, 8: 6 };
+
+  function goToStep(n) {
+    document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+    document.querySelector(`.step[data-step="${n}"]`).classList.add("active");
+    const progressWrap = document.querySelector(".progress-wrap");
+    const progressLabel = document.getElementById("progress-label");
+    const progressFill = document.getElementById("progress-fill");
+    const q = PROGRESS_MAP[n];
+    if (q) {
+      progressWrap.style.display = "";
+      progressLabel.textContent = `${q} of ${TOTAL_STEPS}`;
+      progressFill.style.width = `${(q / TOTAL_STEPS) * 100}%`;
+    } else {
+      progressWrap.style.display = "none";
+    }
+    if (n === 4) playInsightChartAnimation();
+    if (n === 7) playSponsorFlowAnimation();
+    if (n === 9) playPersonalizeAnimation();
+    window.scrollTo(0, 0);
+  }
+
+  // Shared by both interstitials' JS-driven reveals: cancels any animation
+  // left over from a previous visit to the step (so back-and-forth
+  // navigation replays cleanly) before starting the new one.
+  function resetAndAnimate(el, keyframes, options) {
+    el.getAnimations().forEach(a => a.cancel());
+    return el.animate(keyframes, options);
+  }
+
+  // Draws the insight-page chart using the trend line's real on-screen geometry
+  // (via getPointAtLength) so markers land exactly on the curve, and times
+  // everything against the line's own draw duration so it stays in sync no
+  // matter how the curve's shape changes.
+  function playInsightChartAnimation() {
+    const BASE_DELAY = 500; // matches fade-group-2's own CSS animation-delay
+    const SOLID_DURATION = 1000;
+    const DASHED_DURATION = SOLID_DURATION * 0.9; // finishes 10% quicker
+
+    const solidPath = document.getElementById("trend-line");
+    const dashedRect = document.getElementById("dashed-clip-rect");
+    const areaFill = document.getElementById("area-fill");
+    const dashedDot = document.getElementById("dashed-dot");
+
+    const solidLen = solidPath.getTotalLength();
+
+    // Binary search for the point on the (x-monotonic) curve at a given x —
+    // used to place markers at fixed, deliberate spots on the line, rather
+    // than wherever the line happens to be at a given moment in time.
+    function findPointAtX(path, targetX, totalLen) {
+      let lo = 0, hi = totalLen;
+      for (let i = 0; i < 30; i++) {
+        const mid = (lo + hi) / 2;
+        if (path.getPointAtLength(mid).x < targetX) lo = mid; else hi = mid;
+      }
+      return path.getPointAtLength((lo + hi) / 2);
+    }
+
+    // Linear easing here is deliberate: marker *timing* below is computed as
+    // a fraction of this animation's DURATION, and that only matches the
+    // fraction of the total draw time elapsed if the draw speed is constant.
+    resetAndAnimate(
+      solidPath,
+      [{ strokeDasharray: `${solidLen}`, strokeDashoffset: `${solidLen}` }, { strokeDasharray: `${solidLen}`, strokeDashoffset: "0" }],
+      { duration: SOLID_DURATION, delay: BASE_DELAY, easing: "linear", fill: "forwards" }
+    );
+
+    // WAAPI doesn't reliably animate an SVG <rect>'s width attribute (verified
+    // directly — it silently no-ops), so the dashed line's reveal is driven
+    // by hand with requestAnimationFrame instead.
+    dashedRect.setAttribute("width", 0);
+    const dashedStart = performance.now() + BASE_DELAY;
+    function stepDashedReveal(now) {
+      const elapsed = now - dashedStart;
+      if (elapsed < 0) { requestAnimationFrame(stepDashedReveal); return; }
+      const t = Math.min(elapsed / DASHED_DURATION, 1);
+      dashedRect.setAttribute("width", 360 * t);
+      if (t < 1) requestAnimationFrame(stepDashedReveal);
+    }
+    requestAnimationFrame(stepDashedReveal);
+
+    resetAndAnimate(
+      areaFill,
+      [{ opacity: 0 }, { opacity: 1 }],
+      { duration: SOLID_DURATION, delay: BASE_DELAY, easing: "ease", fill: "forwards" }
+    );
+
+    // Markers sit at fixed, deliberate spots along the curve (found via
+    // findPointAtX so they land exactly on it, not eyeballed) — spread out
+    // to match the reference's spacing. Their *appearance timing* is a
+    // separate concern: first dot when the line is 60% drawn, second at 80%,
+    // third right as it finishes.
+    const markerConfigs = [
+      { id: "marker-1", labelId: "marker-label-1", targetX: 150, timingFraction: 0.6, labelDx: 0, labelDy: -20 },
+      { id: "marker-2", labelId: "marker-label-2", targetX: 245, timingFraction: 0.8, labelDx: 0, labelDy: -20 },
+      { id: "marker-3", labelId: "marker-label-3", targetX: 380, timingFraction: 1.0, labelDx: -10, labelDy: -12 },
+    ];
+    markerConfigs.forEach(cfg => {
+      const point = findPointAtX(solidPath, cfg.targetX, solidLen);
+      const circle = document.getElementById(cfg.id);
+      const label = document.getElementById(cfg.labelId);
+      circle.setAttribute("cx", point.x);
+      circle.setAttribute("cy", point.y);
+      label.setAttribute("x", point.x + cfg.labelDx);
+      label.setAttribute("y", point.y + cfg.labelDy);
+      const delay = BASE_DELAY + cfg.timingFraction * SOLID_DURATION;
+      // Pop-in: starts at nothing, overshoots past full size, settles back —
+      // a deliberate, visible "pop" rather than a plain fade.
+      resetAndAnimate(
+        circle,
+        [
+          { transform: "scale(0)", opacity: 0 },
+          { transform: "scale(1.5)", opacity: 1, offset: 0.6 },
+          { transform: "scale(1)", opacity: 1 },
+        ],
+        { duration: 450, delay, easing: "ease-out", fill: "forwards" }
+      );
+      resetAndAnimate(
+        label,
+        [{ opacity: 0 }, { opacity: 1 }],
+        { duration: 300, delay, easing: "ease", fill: "forwards" }
+      );
+    });
+
+    // The dashed line's own dot appears right when its line finishes, with
+    // the same pop-in as the other markers.
+    resetAndAnimate(
+      dashedDot,
+      [
+        { transform: "scale(0)", opacity: 0 },
+        { transform: "scale(1.5)", opacity: 1, offset: 0.6 },
+        { transform: "scale(1)", opacity: 1 },
+      ],
+      { duration: 450, delay: BASE_DELAY + DASHED_DURATION, easing: "ease-out", fill: "forwards" }
+    );
+  }
+
+  // Reveals the "how we stay free" flow node by node — deliberately paced
+  // (each step waits for the last to finish, plus a beat) rather than all at
+  // once, so the page holds attention for a few seconds instead of flashing by.
+  function playSponsorFlowAnimation() {
+    const row = document.getElementById("sponsor-flow-row");
+    const nodes = row.querySelectorAll(".flow-node");
+    const arrows = row.querySelectorAll(".flow-arrow");
+    const popKeyframes = [
+      { transform: "scale(0)", opacity: 0 },
+      { transform: "scale(1.15)", opacity: 1, offset: 0.6 },
+      { transform: "scale(1)", opacity: 1 },
+    ];
+    const arrowKeyframes = [
+      { transform: "translateX(-6px)", opacity: 0 },
+      { transform: "translateX(0)", opacity: 1 },
+    ];
+    // Card frame fades in first (fade-group-2, 0.5s delay + 0.5s duration),
+    // then each node/arrow pops in turn once the previous one has settled.
+    const delays = [1000, 1600, 2050, 2650, 3100];
+    resetAndAnimate(nodes[0], popKeyframes, { duration: 450, delay: delays[0], easing: "ease-out", fill: "forwards" });
+    resetAndAnimate(arrows[0], arrowKeyframes, { duration: 350, delay: delays[1], easing: "ease", fill: "forwards" });
+    resetAndAnimate(nodes[1], popKeyframes, { duration: 450, delay: delays[2], easing: "ease-out", fill: "forwards" });
+    resetAndAnimate(arrows[1], arrowKeyframes, { duration: 350, delay: delays[3], easing: "ease", fill: "forwards" });
+    resetAndAnimate(nodes[2], popKeyframes, { duration: 450, delay: delays[4], easing: "ease-out", fill: "forwards" });
+  }
+
+  // Counts up 0→100% over ANIM_DURATION, checking off each checklist item as
+  // the displayed percent crosses its threshold, then auto-advances to the
+  // closing screen shortly after hitting 100% — this page has no button, it
+  // just plays and moves on.
+  let personalizeRafId = null;
+  let personalizeTimeoutId = null;
+
+  function stopPersonalizeAnimation() {
+    if (personalizeRafId) cancelAnimationFrame(personalizeRafId);
+    if (personalizeTimeoutId) clearTimeout(personalizeTimeoutId);
+    personalizeRafId = null;
+    personalizeTimeoutId = null;
+  }
+
+  function playPersonalizeAnimation() {
+    stopPersonalizeAnimation();
+
+    const ANIM_DURATION = 4300;
+    const HOLD_AT_100 = 300; // brief beat so 100% is visible before moving on
+    const CHECK_THRESHOLDS = [20, 45, 70, 92];
+
+    const percentEl = document.getElementById("personalize-percent");
+    const barEl = document.getElementById("personalize-bar");
+    const checks = document.querySelectorAll("#personalize-checklist .check-mark");
+
+    checks.forEach(c => { c.textContent = "○"; c.classList.remove("checked"); });
+
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+    let checkedCount = 0;
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min((now - start) / ANIM_DURATION, 1);
+      const eased = easeOutCubic(t);
+      const percent = Math.round(eased * 100);
+      percentEl.textContent = `${percent}%`;
+      barEl.style.width = `${percent}%`;
+      while (checkedCount < CHECK_THRESHOLDS.length && percent >= CHECK_THRESHOLDS[checkedCount]) {
+        const mark = checks[checkedCount];
+        mark.textContent = "✓";
+        mark.classList.add("checked");
+        resetAndAnimate(
+          mark,
+          [{ transform: "scale(0.4)", opacity: 0.4 }, { transform: "scale(1.3)", opacity: 1, offset: 0.6 }, { transform: "scale(1)", opacity: 1 }],
+          { duration: 300, easing: "ease-out", fill: "forwards" }
+        );
+        checkedCount++;
+      }
+      if (t < 1) personalizeRafId = requestAnimationFrame(step);
+    }
+    personalizeRafId = requestAnimationFrame(step);
+
+    personalizeTimeoutId = setTimeout(() => goToStep(10), ANIM_DURATION + HOLD_AT_100);
+  }
+
+  document.querySelectorAll(".back-btn").forEach(btn => {
+    btn.onclick = () => goToStep(parseInt(btn.dataset.back, 10));
+  });
+
+  // Step 1: name
+  const inputName = document.getElementById("input-name");
+  const continueName = document.getElementById("continue-name");
+  inputName.oninput = () => { continueName.disabled = inputName.value.trim() === ""; };
+  continueName.onclick = () => {
+    const name = inputName.value.trim();
+    saveAnswer("full_name", name);
+    // First word before the first space is the first name; everything after is the last name.
+    const spaceIndex = name.indexOf(" ");
+    const firstName = spaceIndex === -1 ? name : name.slice(0, spaceIndex);
+    document.getElementById("skill-question-heading").textContent = `${firstName}, how would you rate your AI skills right now?`;
+    document.getElementById("insight-headline").textContent = `${firstName}, readers like you start seeing real productivity gains within their first 7 days!`;
+    const sponsorHeadline = document.getElementById("sponsor-headline");
+    sponsorHeadline.textContent = "";
+    const hoursUnderline = document.createElement("u");
+    hoursUnderline.textContent = "20+ hours";
+    const freeUnderline = document.createElement("u");
+    freeUnderline.textContent = "100% free";
+    sponsorHeadline.append(`${firstName}, our daily digest takes our team `, hoursUnderline, " to make and you get it ", freeUnderline, "!");
+    goToStep(2);
+  };
+
+  // Step 2: skill level
+  renderSingleSelect(document.getElementById("opts-skill"), SKILL_OPTIONS, "ai_skills_level", 3, true);
+
+  // Step 3: role
+  renderSingleSelect(document.getElementById("opts-role"), ROLE_OPTIONS, "role", 4, false);
+
+  // Step 4: insight interstitial — no answer to save, just a Continue
+  document.getElementById("continue-insight").onclick = () => goToStep(5);
+
+  // Step 5: area(s) — multi-select
+  const continueArea = document.getElementById("continue-area");
+  const selectAllArea = document.getElementById("select-all-area");
+  function updateSelectAllAreaLabel() {
+    selectAllArea.textContent = selectedAreas.size === AREA_OPTIONS.length ? "Deselect all" : "Select all";
+  }
+  renderMultiSelect(document.getElementById("opts-area"), AREA_OPTIONS, selectedAreas, continueArea, false, updateSelectAllAreaLabel);
+  selectAllArea.onclick = () => {
+    const allSelected = selectedAreas.size === AREA_OPTIONS.length;
+    if (allSelected) {
+      selectedAreas.clear();
+      document.querySelectorAll("#opts-area .option").forEach(el => el.classList.remove("selected"));
+    } else {
+      AREA_OPTIONS.forEach(([label]) => selectedAreas.add(label));
+      document.querySelectorAll("#opts-area .option").forEach(el => el.classList.add("selected"));
+    }
+    continueArea.disabled = selectedAreas.size === 0;
+    updateSelectAllAreaLabel();
+  };
+  continueArea.onclick = () => {
+    saveAnswer("ai_learning_focus_area", [...selectedAreas]);
+    goToStep(6);
+  };
+
+  // Step 6: paid tools — multi-select
+  const continueTools = document.getElementById("continue-tools");
+  renderMultiSelect(document.getElementById("opts-tools"), TOOLS_OPTIONS, selectedTools, continueTools, true);
+  continueTools.onclick = () => {
+    saveAnswer("paid_ai_tools", [...selectedTools]);
+    goToStep(7);
+  };
+
+  // Step 7: sponsor interstitial — no answer to save, just a Continue
+  document.getElementById("continue-sponsor").onclick = () => goToStep(8);
+
+  // Step 8: company size
+  renderSingleSelect(document.getElementById("opts-company"), COMPANY_SIZE_OPTIONS, "company", 9, false);
+
+  // Initial load: step 1 is active by default in HTML, but the progress fill
+  // is only ever set inside goToStep() — so it must be set explicitly here too,
+  // in sync with step 1's own fade-in. Setting it synchronously wouldn't
+  // animate (the browser needs to paint the 0% starting state first before a
+  // transition can play), so it's deferred by a frame.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.getElementById("progress-fill").style.width = `${(1 / TOTAL_STEPS) * 100}%`;
+    });
+  });
+</script>
+</body>
+</html>
