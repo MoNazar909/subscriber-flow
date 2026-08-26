@@ -245,20 +245,23 @@
      valid ?return= URL (see resolveReturnUrl), so the plain quiz link is
      unaffected. */
   .btn-return {
+    /* Sized to its text rather than full-width: this is a secondary exit from
+       the page, and shouldn't read as loud as the Continue button. Padding is
+       uniform on all four sides. */
     display: block;
-    width: 100%;
-    padding: 14px;
+    width: fit-content;
+    padding: 12px;
     border: 1px solid var(--purple);
     background: #fff;
     color: var(--purple);
     font-weight: 700;
-    font-size: 14px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    margin-top: 16px;
+    margin: 16px auto 0;
   }
   .btn-return:hover { background: var(--purple-bg); }
   .btn-return[hidden] { display: none; }
@@ -370,7 +373,7 @@
       <button class="btn-primary" id="continue-name" disabled>Continue</button>
       <hr class="divider" style="margin-top:32px;" />
       <p class="section-label" style="margin:0 0 6px;">You're officially subscribed to Informed Minds AI!</p>
-      <div class="alert-callout" style="font-size:13px;">⚠️ Check your spam folder and promotions folder if you don't receive the welcome email, and follow the 3 quick steps inside it.</div>
+      <div class="alert-callout" style="font-size:13px;margin-top:16px;">⚠️ Check your spam folder and promotions folder if you don't receive the welcome email, and follow the 3 quick steps inside it.</div>
       <a class="btn-return" id="return-to-article-intro" href="#" hidden>← Back to the article</a>
     </div>
   </section>
