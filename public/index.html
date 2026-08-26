@@ -241,6 +241,27 @@
   }
   .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-primary:not(:disabled):hover { background: var(--purple-light); }
+  /* Return-to-article CTA. Only rendered when the page is opened with a
+     valid ?return= URL (see resolveReturnUrl), so the plain quiz link is
+     unaffected. */
+  .btn-return {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--purple);
+    background: #fff;
+    color: var(--purple);
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+  .btn-return:hover { background: var(--purple-bg); }
+  .btn-return[hidden] { display: none; }
   .back-btn {
     display: inline-flex;
     align-items: center;
@@ -350,6 +371,7 @@
       <hr class="divider" style="margin-top:32px;" />
       <p class="section-label" style="margin:0 0 6px;">You're officially subscribed to Informed Minds AI!</p>
       <div class="alert-callout" style="font-size:13px;">⚠️ Check your spam folder and promotions folder if you don't receive the welcome email, and follow the 3 quick steps inside it.</div>
+      <a class="btn-return" id="return-to-article-intro" href="#" hidden>← Back to the article</a>
     </div>
   </section>
 
@@ -495,7 +517,7 @@
     <h1 class="welcome-title" id="closing-headline">Your personalization is complete!</h1>
     <p class="closing-subheading">P.S. Your free guide is waiting for you in the welcome email</p>
     <div class="alert-callout">⚠️ Check your spam folder and promotions folder if you don't receive the welcome email, and follow the 3 quick steps inside it so all future emails go to your inbox.</div>
-    <a class="btn-primary" href="https://www.informedmindsai.com" style="display:block; text-decoration:none; text-align:center; margin-top:20px;">Visit Informed Minds AI</a>
+    <a class="btn-primary" id="closing-cta" href="https://www.informedmindsai.com" style="display:block; text-decoration:none; text-align:center; margin-top:20px;">Visit Informed Minds AI</a>
   </section>
 
 </div>
@@ -503,6 +525,62 @@
 <script>
   const params = new URLSearchParams(window.location.search);
   const sid = params.get('sid');
+
+  // Readers who hit the content gate mid-article arrive via ?from=article, and
+  // get a button back to what they were reading.
+  //
+  // The article URL is NOT in the link: beehiiv's signup flow only stores one
+  // static redirect URL shared by every gated post, and the referrer arrives
+  // stripped to the bare origin, so neither can name the article. Instead we
+  // step back through session history. That works because this quiz is a single
+  // document -- advancing a step never pushes a history entry -- so the entry
+  // before this page is still the article, no matter how far in they are.
+  const SITE_ORIGIN = "https://www.informedmindsai.com";
+  const SITE_HOSTS = ["informedmindsai.com", "www.informedmindsai.com"];
+
+  // An explicit ?return=<url> wins when present: it survives a new tab and
+  // reloads, which history.back() can't. It's attacker-supplied, so it is
+  // restricted to our own site -- anything else would make this page an open
+  // redirect for phishing.
+  function resolveReturnUrl(raw) {
+    if (!raw) return null;
+    let url;
+    try {
+      url = new URL(raw, SITE_ORIGIN);
+    } catch (err) {
+      return null;
+    }
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    if (!SITE_HOSTS.includes(url.hostname)) return null;
+    return url.href;
+  }
+
+  const returnUrl = resolveReturnUrl(params.get("return"));
+  // Only step back if the previous page really was our site. Opened cold in a
+  // fresh tab there is nothing to go back to, and the button would do nothing.
+  const canGoBack = !returnUrl &&
+    params.get("from") === "article" &&
+    document.referrer.startsWith(SITE_ORIGIN);
+
+  if (returnUrl || canGoBack) {
+    const label = "← Back to the article";
+    const targets = [
+      document.getElementById("return-to-article-intro"),
+      document.getElementById("closing-cta"),
+    ];
+    targets.forEach(el => {
+      el.textContent = label;
+      el.hidden = false;
+      if (returnUrl) {
+        el.href = returnUrl;
+      } else {
+        // Keep a real href so the link stays middle-click/right-click friendly;
+        // the handler is what actually restores the article.
+        el.href = SITE_ORIGIN;
+        el.onclick = (e) => { e.preventDefault(); history.back(); };
+      }
+    });
+  }
 
   const TOTAL_STEPS = 6; // question steps only; step 10 is the closing screen
 
