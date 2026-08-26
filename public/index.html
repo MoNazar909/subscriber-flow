@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex" />
 <link rel="icon" type="image/png" href="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/publication/logo/b4e5b3e3-e20b-42b9-b8f4-44da1b8298a6/profilepic2.jpg.png" />
 <title>Informed Minds AI — Quick Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" />
 <style>
   :root {
     --purple: #1e3a5f;
@@ -101,13 +104,6 @@
   .step.active[data-step="9"],
   .step.active[data-step="10"] {
     justify-content: center;
-  }
-  .logo {
-    width: 88px;
-    height: 88px;
-    display: block;
-    margin: 0 auto 24px;
-    filter: brightness(1.35) saturate(1.1);
   }
   h1 {
     font-size: 24px;
@@ -344,17 +340,16 @@
   <!-- Step 1: Intro + name -->
   <section class="step active" data-step="1">
     <div class="fade-group-1">
-      <img class="logo" src="https://res.cloudinary.com/mt2t9ke2/image/upload/v1785975642/newsletter_logo.jpg" alt="Informed Minds AI" />
-      <h1 class="welcome-title">You're officially subscribed to Informed Minds AI!</h1>
-      <div class="alert-callout">⚠️ Check your spam folder and promotions folder if you don't receive the welcome email, and follow the 3 quick steps inside it so all future emails go to your inbox.</div>
-      <hr class="divider" />
-      <p class="section-label">Now let's personalize your daily digest!</p>
-      <div class="info-callout">Take this 60-second quiz — your answers decide the content in your daily digest. matched to your skill level and interests.</div>
+      <h1 class="welcome-title" style="font-size:30px;font-weight:750;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">Now let's personalize your daily digest!</h1>
+      <div class="info-callout" style="font-size:15px;text-align:center;">Take this 60-second quiz — your answers decide the content in your daily digest. matched to your skill level and interests.</div>
     </div>
     <div class="fade-group-2">
       <h1 style="margin-top:28px;">What should we call you?</h1>
       <input type="text" id="input-name" placeholder="Full name" autocomplete="name" />
       <button class="btn-primary" id="continue-name" disabled>Continue</button>
+      <hr class="divider" style="margin-top:32px;" />
+      <p class="section-label" style="margin:0 0 6px;">You're officially subscribed to Informed Minds AI!</p>
+      <div class="alert-callout" style="font-size:13px;">⚠️ Check your spam folder and promotions folder if you don't receive the welcome email, and follow the 3 quick steps inside it.</div>
     </div>
   </section>
 
@@ -512,9 +507,9 @@
   const TOTAL_STEPS = 6; // question steps only; step 10 is the closing screen
 
   const SKILL_OPTIONS = [
-    { value: "Beginner — I've heard of ChatGPT but haven't really used AI tools", label: "Beginner", desc: "I've heard of ChatGPT but haven't really used AI tools" },
-    { value: "Intermediate — I use AI tools occasionally but feel like I'm scratching the surface", label: "Intermediate", desc: "I use AI tools occasionally but feel like I'm scratching the surface" },
-    { value: "Advanced — I use AI daily and want to build workflows or automations with it", label: "Advanced", desc: "I use AI daily and want to build workflows or automations with it" },
+    { icon: "🌱", value: "Beginner — I've heard of ChatGPT but haven't really used AI tools", label: "Beginner", desc: "I've heard of ChatGPT but haven't really used AI tools" },
+    { icon: "📈", value: "Intermediate — I use AI tools occasionally but feel like I'm scratching the surface", label: "Intermediate", desc: "I use AI tools occasionally but feel like I'm scratching the surface" },
+    { icon: "⚡", value: "Advanced — I use AI daily and want to build workflows or automations with it", label: "Advanced", desc: "I use AI daily and want to build workflows or automations with it" },
   ];
 
   const AREA_OPTIONS = [
@@ -555,7 +550,7 @@
       const div = document.createElement("div");
       div.className = "option";
       if (withDesc) {
-        div.innerHTML = `<div class="label-block"><span class="label">${opt.label}</span><span class="desc">${opt.desc}</span></div>`;
+        div.innerHTML = `${opt.icon ? `<span class="icon">${opt.icon}</span>` : ""}<div class="label-block"><span class="label">${opt.label}</span><span class="desc">${opt.desc}</span></div>`;
         div.onclick = () => selectAndAdvance(div, container, fieldName, opt.value, nextStep);
       } else {
         const [label, icon] = opt;
